@@ -2,7 +2,7 @@
 
 ## Commands and scope
 
-Use Node 22.23.4 / npm 10.9.0 and `npm ci`. All direct test dependencies and transitive resolutions are locked. No Allure adapter is added: native Vitest/Playwright JUnit, coverage summaries and PNG diffs provide the required evidence without an extra reporting pipeline or credentialed deployment.
+Use Node 22.23.4 / npm 10.9.0 and `npm ci`. All direct test dependencies and transitive resolutions are locked. CLU produces native Vitest/Playwright evidence; the separate [QEP platform](https://github.com/Shaobangzhu/quality-engineering-platform) now aggregates accepted results into Allure 3. CLU has no standalone Allure adapter or report-publishing workflow.
 
 | Command | Scope |
 | --- | --- |
@@ -26,6 +26,12 @@ Coverage applies to src/components, forms, data and overlays, excluding stories 
 From the CLU repository root, run `QEP_REPORTING=1 npm test` to add Vitest's built-in JUnit reporter alongside the default console reporter. Only the exact value `1` enables this report. With the flag unset or set to any other value, a run leaves any existing report untouched.
 
 Vitest creates or overwrites the Git-ignored `artifacts/qep/unit.xml`. The report contains testcase results and may contain assertion failure details. Test console output is omitted from the XML, and the report is excluded from CI artifact uploads. Vitest still exits nonzero on test failure. This flag applies to the CLU unit configuration, including `npm run test:coverage` when opted in.
+
+## QEP report integration
+
+QEP runs the CLU unit plan against a verified source checkout and collects the opted-in JUnit evidence above. Storybook and visual/keyboard suites continue to run in CLU's source CI; QEP's extended-evidence workflow imports the captured evidence offline. The first accepted combined snapshot records **83 CLU unit + 166 Storybook + 6 visual/keyboard results = 255 CLU results**, alongside 508 DGI results in the unified report.
+
+See [portfolio evidence](portfolio-evidence.md#centralized-quality-evidence) for the December 1, 2026 screenshot, source revision and scope. The private report viewer is not a public hosted service. QEP's reporting does not replace CLU's own CI gate, alter its security policy, or add the twelve visual baseline files to the test-result count.
 
 ## Storybook and accessibility
 

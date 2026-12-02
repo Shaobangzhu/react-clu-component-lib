@@ -32,3 +32,9 @@ Use Node 22.23.4 / npm 10.9.0 and `npm ci`. `npm run storybook` opens the local 
 `quality:check` covers lint/types, unit coverage, library/Storybook builds and external package consumption. `quality:all` additionally runs pinned Linux Chromium Storybook/axe/visual checks, dependency security and failure-propagation probes. The [CI contract](ci-quality.md) lists nine jobs including aggregate Quality gate. DGI's tests remain a separate evidence set; never add its counts to CLU's.
 
 The [readiness record](release-readiness.md) distinguishes current source, immutable npm bytes, Git tag/Release, successful checks, deployment failures and remaining owner decisions.
+
+## Portfolio quality platform
+
+[Quality Engineering Platform (QEP)](https://github.com/Shaobangzhu/quality-engineering-platform) is the third repository in the portfolio. It executes verified local unit plans for CLU and DGI, validates their evidence, and combines that evidence with offline imports of extended source CI suites into Allure 3. CLU's own browser tests and aggregate GitHub Actions gate remain in this repository.
+
+The [portfolio evidence](portfolio-evidence.md) records the accepted December 1, 2026 aggregate and links the publicly reviewable report screenshot. The interactive report itself is served privately. This reporting integration is separate from DGI's runtime consumption of the published npm package.
