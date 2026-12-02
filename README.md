@@ -23,7 +23,7 @@ Chromium captures from Storybook reviews, using synthetic demo data. Explore [mo
 ## One connected engineering portfolio
 
 ```mermaid
-flowchart LR
+flowchart TD
   CLU["CLU · UI foundation"] --> Package["npm · versioned package"]
   Package --> DGI["DGI · full-stack application"]
   CLU --> Stories["Storybook + browser CI"]
